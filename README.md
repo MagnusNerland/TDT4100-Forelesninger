@@ -1,2 +1,12 @@
-# Forelesninger TDT4100 V26
-Slides og kode ligger under `src/main/java`
+# Undervisningsmateriell TDT4100 V26
+Repository hvor det vil bli lagt ut diverse kode og slides fra forelesning og øvingsforelesning, samt annet pensumstoff.
+
+## Forelesning
+Se [`src/main/java/forelesning`](src/main/java/forelesning)
+
+## Øvingsforelesning
+Se [`src/main/java/of`](src/main/java/of)
+
+| Uke | Tema | Link |
+|:---:|:----:|:----:|
+| 2 | Intro | [of0](src/main/java/of/of0)|
