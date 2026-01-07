@@ -39,6 +39,22 @@
 				<version>3.13.0</version>
 				<configuration>
 					<release>25</release>
+					<excludes>
+						<exclude>**/*.ipynb</exclude>
+						<exclude>**/*.pdf</exclude>
+						<exclude>**/*.docx</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.4.2</version>
+				<configuration>
+					<excludes>
+						<exclude>**/*.ipynb</exclude>
+						<exclude>**/*.pdf</exclude>
+						<exclude>**/*.docx</exclude>
+					</excludes>
 				</configuration>
 			</plugin>
 			<plugin>
