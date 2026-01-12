@@ -1,0 +1,12 @@
+
+@startuml bankinnskudd
+participant Bruker
+participant Bankkonto
+
+Bruker ->> Bankkonto: settInn(1000)
+note right of Bankkonto: Bankkonto mottar innskudd
+Bankkonto ->> Bankkonto: oppdaterSaldo(1000)
+
+Bruker ->> Bankkonto: hentSaldo()
+Bankkonto -->> Bruker: returnerSaldo(1000)
+@enduml
