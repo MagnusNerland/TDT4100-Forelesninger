@@ -1,11 +1,12 @@
 # Oversikt Uke 3
-Dette er en oversikt over undervisningen og materiell til uke 3 i TDT4100, våren 2026, med forslag til arbeidsoppgaver,
-lesestoff osv.
+Dette er en oversikt over undervisningen og materiell til uke 3 i TDT4100, våren 2026, med forslag til arbeidsoppgaver, lesestoff osv.
 
 ## Forberedelse før forelesning
 Før forelesningen på tirsdag, helst ikke for tidlig, les:
 [forberedelse_uke3.md](forberedelse_uke3.md)
 
+## Mer om objekter og klasser
+På forelesningen vil vi jobbe med litt større modeller, hvor vi har flere typer objekter, og hvordan de jobber sammen for å utføre oppgaver.
 
 ## Diagrammer
 Diagrammer er nyttige verktøy for å visualisere og forstå strukturen og oppførselen til objektorienterte systemer. Se [diagrammer](diagrammer.md). 
