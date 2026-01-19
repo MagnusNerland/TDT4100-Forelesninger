@@ -1,0 +1,23 @@
+@startuml laanebok
+participant User
+participant Library
+participant Book
+participant LoanSystem
+
+User -> Library: requestBook(bookId)
+activate Library
+
+Library -> Book: checkAvailability()
+activate Book
+Book --> Library: available
+deactivate Book
+
+Library -> LoanSystem: createLoan(userId, bookId)
+activate LoanSystem
+LoanSystem --> Library: loanId
+deactivate LoanSystem
+
+Library --> User: loanConfirmed(book, dueDate)
+deactivate Library
+
+@enduml

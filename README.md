@@ -8,5 +8,7 @@ Se [`src/main/java/forelesning`](src/main/java/forelesning)
 Se [`src/main/java/of`](src/main/java/of)
 
 | Uke | Tema | Link |
-|:---:|:----:|:----:|
+|:---:|:----|:----:|
 | 2 | Intro | [of0](src/main/java/of/of0)|
+| 3 | Klasser, objekter, tilstand og oppførsel | [of1](src/main/java/of/of1)|
+

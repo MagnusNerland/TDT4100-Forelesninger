@@ -1,0 +1,14 @@
+@startuml
+
+object "~#b:LysBryter" as b1{
+	tilstand = "Off"
+}
+
+object "~#b:Lysbryter" as b2{
+	tilstand = "On"
+}
+
+b1 ..> b2 : switch()
+b2 ..> b1 : switch()
+
+@enduml

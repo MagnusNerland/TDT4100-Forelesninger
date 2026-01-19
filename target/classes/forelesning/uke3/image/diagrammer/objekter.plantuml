@@ -1,0 +1,14 @@
+@startuml
+object "~#p1:Person" as p1{
+	name = "Ola Nordmann"
+}
+
+
+object "~#p2:Person" as p2{
+	name = "Kari Nordmann"
+}
+
+
+p1 --> p2 : partner
+p2 --> p1 : partner
+@enduml
