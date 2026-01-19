@@ -12,6 +12,23 @@
 			<groupId>org.openjfx</groupId>
 			<artifactId>javafx-fxml</artifactId>
 			<version>25.0.1</version>
+			<classifier>win</classifier>
+		</dependency>
+
+		<!-- JavaFX Controls (brings in base/graphics) -->
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-controls</artifactId>
+			<version>25.0.1</version>
+			<classifier>win</classifier>
+		</dependency>
+
+		<!-- Optional explicit graphics module -->
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-graphics</artifactId>
+			<version>25.0.1</version>
+			<classifier>win</classifier>
 		</dependency>
 
 		<!-- JUnit 5 -->
@@ -34,6 +51,15 @@
 		</resources>
 
 		<plugins>
+			<!-- JavaFX Maven Plugin: makes running JavaFX easy (handles module-path) -->
+			<plugin>
+				<groupId>org.openjfx</groupId>
+				<artifactId>javafx-maven-plugin</artifactId>
+				<version>0.0.8</version>
+				<configuration>
+					<mainClass>forelesning.uke3.pacman.PacManGame</mainClass>
+				</configuration>
+			</plugin>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.13.0</version>
@@ -43,6 +69,7 @@
 						<exclude>**/*.ipynb</exclude>
 						<exclude>**/*.pdf</exclude>
 						<exclude>**/*.docx</exclude>
+						<exclude>**/*.md</exclude>
 					</excludes>
 				</configuration>
 			</plugin>
@@ -54,6 +81,7 @@
 						<exclude>**/*.ipynb</exclude>
 						<exclude>**/*.pdf</exclude>
 						<exclude>**/*.docx</exclude>
+						<exclude>**/*.md</exclude>
 					</excludes>
 				</configuration>
 			</plugin>
