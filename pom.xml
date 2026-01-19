@@ -6,29 +6,26 @@
 	<artifactId>forelesninger</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
+	<properties>
+		<javafx.version>25.0.1</javafx.version>
+		<!-- Will be set by OS-specific Maven profiles below -->
+	</properties>
+
 	<dependencies>
 		<!-- JavaFX FXML -->
 		<dependency>
 			<groupId>org.openjfx</groupId>
 			<artifactId>javafx-fxml</artifactId>
-			<version>25.0.1</version>
-			<classifier>win</classifier>
+			<version>${javafx.version}</version>
+			<classifier>${javafx.platform}</classifier>
 		</dependency>
 
 		<!-- JavaFX Controls (brings in base/graphics) -->
 		<dependency>
 			<groupId>org.openjfx</groupId>
 			<artifactId>javafx-controls</artifactId>
-			<version>25.0.1</version>
-			<classifier>win</classifier>
-		</dependency>
-
-		<!-- Optional explicit graphics module -->
-		<dependency>
-			<groupId>org.openjfx</groupId>
-			<artifactId>javafx-graphics</artifactId>
-			<version>25.0.1</version>
-			<classifier>win</classifier>
+			<version>${javafx.version}</version>
+			<classifier>${javafx.platform}</classifier>
 		</dependency>
 
 		<!-- JUnit 5 -->
@@ -46,6 +43,8 @@
 			<excludes>
 				<exclude>**/*.pdf</exclude>
 				<exclude>**/*.docx</exclude>
+				<exclude>**/*.png</exclude>
+				<exclude>**/*.plantuml</exclude>
 			</excludes>
 			</resource>
 		</resources>
@@ -82,6 +81,8 @@
 						<exclude>**/*.pdf</exclude>
 						<exclude>**/*.docx</exclude>
 						<exclude>**/*.md</exclude>
+						<exclude>**/*.png</exclude>
+						<exclude>**/*.plantuml</exclude>
 					</excludes>
 				</configuration>
 			</plugin>
@@ -101,4 +102,42 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<profiles>
+		<profile>
+			<id>windows</id>
+			<activation>
+				<os>
+					<family>Windows</family>
+				</os>
+			</activation>
+			<properties>
+				<javafx.platform>win</javafx.platform>
+			</properties>
+		</profile>
+
+		<profile>
+			<id>mac</id>
+			<activation>
+				<os>
+					<family>mac</family>
+				</os>
+			</activation>
+			<properties>
+				<javafx.platform>mac</javafx.platform>
+			</properties>
+		</profile>
+
+		<profile>
+			<id>linux</id>
+			<activation>
+				<os>
+					<name>Linux</name>
+				</os>
+			</activation>
+			<properties>
+				<javafx.platform>linux</javafx.platform>
+			</properties>
+		</profile>
+	</profiles>
 </project>
