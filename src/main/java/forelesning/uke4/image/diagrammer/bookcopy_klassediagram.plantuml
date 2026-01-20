@@ -1,0 +1,16 @@
+@startuml bookcopy_klassediagram
+' Klassediagram for å illustrere innkapsling: private felt + public metoder
+
+class BookCopy {
+  - title : String
+  - available : boolean
+  - borrowerId : String
+
+  + BookCopy(title : String)
+  + isAvailable() : boolean
+  + lendBook(userId : String) : String
+  + returnBook() : void
+  + toString() : String
+}
+
+@enduml

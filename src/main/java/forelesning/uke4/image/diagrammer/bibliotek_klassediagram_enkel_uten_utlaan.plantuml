@@ -1,0 +1,25 @@
+@startuml LibraryWeek4_Simple
+' Variant: enkel modell (uten Loan/BookCopy). Poenget er å diskutere ansvar/innkapsling.
+
+class Library {
+  + addBook(BookCopy) : void
+  + findBookByTitle(String) : BookCopy
+  + lendBook(title: String, userId : String) : boolean
+  + returnBook(BookCopy) : void
+}
+
+class BookCollection {
+  + addBook(BookCopy) : void
+  + findBookByTitle(String) : BookCopy
+  + getBookCount() : int
+}
+
+class BookCopy {
+}
+
+' Aggregation (åpen diamant) kan brukes for å signalisere at Book kan eksistere uavhengig av BookCollection.
+BookCollection "1" o-- "0..*" BookCopy
+' Library eier/innkapsler BookCollection (komposisjon)
+Library "1" *-- "1" BookCollection : manages
+
+@enduml

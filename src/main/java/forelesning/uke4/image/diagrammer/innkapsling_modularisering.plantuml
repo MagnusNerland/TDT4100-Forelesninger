@@ -1,0 +1,71 @@
+@startuml EncapsulationAndModularization
+' Illustrerer innkapsling (skjule detaljer bak et API) og modularisering (dele i pakker/moduler)
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+package "UI / Klientkode" as UI {
+  class LibraryApp {
+    + main(args : String[]) : void
+  }
+}
+
+package "Domenelag (public API)" as DOMAIN {
+  class Library <<public API>> {
+    + addBookCopy(copy : BookCopy) : void
+    + lendByTitle(title : String, borrowerId : String) : boolean
+    + returnCopy(copy : BookCopy) : void
+    + findByTitle(title : String) : BookCopy
+
+    - copies : BookCollection
+    - loans : LoanRegister
+  }
+
+  class BookCopy <<domain object>> {
+    + getTitle() : String
+    + isAvailable() : boolean
+
+    - title : String
+    - borrowerId : String
+  }
+}
+
+package "Intern implementasjon (skjult)" as INTERNAL {
+  class BookCollection <<internal>> {
+    + add(copy : BookCopy) : void
+    + findByTitle(title : String) : BookCopy
+    - all : List<BookCopy>
+  }
+
+  class LoanRegister <<internal>> {
+    + lend(copy : BookCopy, borrowerId : String) : boolean
+    + acceptReturn(copy : BookCopy) : void
+  }
+}
+
+' Klientkode bruker bare det offentlige API-et
+UI.LibraryApp --> DOMAIN.Library : calls
+
+' Library innkapsler og koordinerer intern logikk
+DOMAIN.Library *-- INTERNAL.BookCollection : owns
+DOMAIN.Library *-- INTERNAL.LoanRegister : owns
+
+' Interne klasser kan jobbe på domenedata, men er ikke ment som direkte API
+INTERNAL.BookCollection --> DOMAIN.BookCopy
+INTERNAL.LoanRegister --> DOMAIN.BookCopy
+
+note right of DOMAIN.Library
+Innkapsling:
+- Klienten kaller Library-metoder
+- Felter og interne klasser er skjult
+- Invarianter håndheves ett sted
+end note
+
+note bottom of INTERNAL
+Modularisering:
+- UI og domenelag er adskilt
+- Intern implementasjon kan byttes
+  uten å endre klientkoden
+end note
+
+@enduml

@@ -1,0 +1,41 @@
+@startuml LibraryWeek4_Loans
+' Variant: modellerer utlån eksplisitt (Loan) og skiller mellom verk (Book) og eksemplar (BookCopy)
+
+class Library {
+  + addCopy(copy : BookCopy) : void
+  + registerLoan(copy : BookCopy, borrower : Borrower) : Loan
+  + registerReturn(loan : Loan) : void
+}
+
+class Book {
+  + isbn : String
+  + title : String
+}
+
+class BookCopy {
+  + copyId : String
+  + book : Book
+}
+
+class Borrower {
+  + borrowerId : String
+  + name : String
+}
+
+class Loan {
+  + startDate : LocalDate
+  + dueDate : LocalDate
+  + returned : boolean
+}
+
+' Eksemplarer kan flyttes mellom biblioteker i den virkelige verden,
+' men ofte er det OK å la Library eie BookCopy-objektene i domenet vårt.
+Library "1" *-- "0..*" BookCopy : owns
+BookCopy "1" --> "1" Book : describes
+
+' Lån er en egen ting med egen livssyklus, men opprettes/avsluttes av Library.
+Library "1" *-- "0..*" Loan : registers
+Loan "1" --> "1" BookCopy : copy
+Loan "1" --> "1" Borrower : borrower
+
+@enduml

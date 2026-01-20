@@ -1,0 +1,24 @@
+@startuml LibraryWeek4
+' Klasse-diagram (enkelt) for Library med en samling bøker
+
+class Library {
+    + lendBook(Book, userId) : boolean
+    + returnBook(Book) : void
+    + addBook(book : Book) : void
+    + findBookByTitle(title : String) : Book
+}
+
+class BookCollection {
+  + addBook(Book) : void
+  + findBookByTitle(title) : Book
+  + getBookCount() : int
+}
+
+class Book {
+
+}
+
+BookCollection "1" o-- "0..*" Book 
+Library "1" *-- "1" BookCollection : manages
+
+@enduml
