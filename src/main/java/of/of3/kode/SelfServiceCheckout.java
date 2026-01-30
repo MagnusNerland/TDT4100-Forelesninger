@@ -77,6 +77,24 @@ public class SelfServiceCheckout {
         }
     }
 
+        @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("=================================================\n");
+        sb.append(String.format("%-20s %-10s %-10s %-10s \n", "Hva", "Pris", "MVA", "Total"));
+
+        //Implementer logikk her
+
+        sb.append("-------------------------------------------------\n");
+        // sb.append(String.format("%-32s %-10.2f\n", "Total MVA", this.getTotalMVAForCart()));
+        // sb.append(String.format("%-32s %-10.2f\n", "Total", this.getTotalPriceForCart()));
+        sb.append("\n");
+        sb.append("      Takk for at du handlet\n");
+        sb.append("          hos oss i OOP!\n");
+        sb.append("=================================================\n");
+        return sb.toString();
+    }
+
     public static void main(String[] args) {
         // SelfServiceCheckout s1 = new SelfServiceCheckout("mon", "+47 41009110", "pass123");
 
