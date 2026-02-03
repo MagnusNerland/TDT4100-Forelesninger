@@ -76,4 +76,27 @@ class TreeNodeTest {
         assertEquals(42, node.getValue());
         assertNotNull(node.getValue());
     }
+
+    @Test
+    void addChild_toItself_throws() {
+        TreeNode<String> node = new TreeNode<>("node");
+
+        assertThrows(IllegalArgumentException.class, () -> node.addChild(node));
+    }
+
+    @Test
+    void addChild_toDescendant_throws() {
+        TreeNode<String> root = new TreeNode<>("root");
+        TreeNode<String> child = new TreeNode<>("child");
+        TreeNode<String> grandchild = new TreeNode<>("grandchild");
+
+        root.addChild(child);
+        child.addChild(grandchild);
+
+        // Trying to add root as a child of its own grandchild should throw
+        assertThrows(IllegalArgumentException.class, () -> grandchild.addChild(root));
+        
+        // Trying to add root as a child of its direct child should also throw
+        assertThrows(IllegalArgumentException.class, () -> child.addChild(root));
+    }
 }
