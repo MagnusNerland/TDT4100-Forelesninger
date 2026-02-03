@@ -1,0 +1,121 @@
+@startuml lenketListeObjekt
+left to right direction
+
+object "head:Node" as n1 {
+  value = "A"
+}
+object ":Node" as n2 {
+  value = "B"
+}
+object ":Node" as n3 {
+  value = "C"
+}
+
+n1 --> n2 : next
+n2 --> n3 : next
+n3 --> null : next
+
+note right of n1
+  Første node (head)
+end note
+@enduml
+
+@startuml lenketListeKlasse
+skinparam classAttributeIconSize 0
+
+class LinkedList<T> {
+  - head: Node<T>
+  - tail: Node<T>
+  - size: int
+  + addFirst(T)
+  + addLast(T)
+  + removeFirst(): T
+  + size(): int
+}
+
+class Node<T> {
+  - data: T
+  - next: Node<T>
+}
+
+LinkedList "1" *-- "0..1" Node : head
+LinkedList "1" *-- "0..1" Node : tail
+Node "0..1" --> "1" Node : next
+
+note right of LinkedList
+  Wrapper-klasse som
+  innkapsler nodene
+end note
+
+note right of Node
+  Indre node-klasse
+end note
+@enduml
+
+@startuml TreeObjectDiagram
+
+object "root:TreeNode" as root {
+  value = "Root"
+}
+object ":TreeNode" as n1 {
+  value = "A"
+}
+object ":TreeNode" as n2 {
+  value = "B"
+}
+object ":TreeNode" as n3 {
+  value = "C"
+}
+object ":TreeNode" as n4 {
+  value = "D"
+}
+object ":TreeNode" as n5 {
+  value = "E"
+}
+
+root o-- n1
+root o-- n2
+root o-- n3
+n1 o-- n4
+n1 o-- n5
+
+note right of root
+  Rot-node med 3 barn
+end note
+
+note right of n1
+  Node A har 2 barn
+end note
+
+@enduml
+
+@startuml TreeNodeClassDiagram
+skinparam classAttributeIconSize 0
+
+class TreeNode<T> {
+  - name: String
+  - value: T
+  - parent: TreeNode<T>
+  - children: List<TreeNode<T>>
+  + getValue(): T
+  + setValue(T)
+  + getParent(): TreeNode<T>
+  + getChildren(): List<TreeNode<T>>
+  + addChild(TreeNode<T>)
+  + removeChild(TreeNode<T>)
+  + isRoot(): boolean
+}
+
+TreeNode "1" --> "0..1" TreeNode : parent
+TreeNode "1" o-- "0..*" TreeNode : children
+
+note right of TreeNode
+  Rekursiv struktur:
+  Node kan ha flere barn,
+  hver har 0 eller 1 parent
+  (0 for rot-noden)
+end note
+
+@enduml
+
+
