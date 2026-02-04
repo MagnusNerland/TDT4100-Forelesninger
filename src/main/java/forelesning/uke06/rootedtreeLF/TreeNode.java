@@ -36,6 +36,10 @@ public class TreeNode<T> {
 
     /**
      * Legger til et barn. Kaster exception hvis et barn med samme navn allerede finnes.
+     * 
+     * Sjekker også for å unngå sirkulære referanser: Kan ikke legge en node som barn av
+     * seg selv eller av en av sine etterkommere.
+     * Metoden fungerer som en "flytt" operasjon hvis barnet allerede har en forelder.
      * @param child barnet som skal legges til
      * @throws IllegalArgumentException hvis et barn med samme navn allerede finnes
      */
@@ -43,8 +47,19 @@ public class TreeNode<T> {
         if (children.containsKey(child.getName())) {
             throw new IllegalArgumentException("Et barn med navn '" + child.getName() + "' finnes allerede");
         }
+        
+        // Sjekk for å unngå sirkulære referanser: Kan ikke legge en node som barn av
+        // seg selv eller av en av sine etterkommere 
+        TreeNode<T> ancestor = this;
+        while (ancestor != null) { // Sjekk oppeover i treet helt til roten
+            if (ancestor == child) {
+                throw new IllegalArgumentException("Cannot add ancestor as child");
+            }
+            ancestor = ancestor.getParent();  // fortsett oppover
+        }
+
         if (child.parent != null) {
-            child.parent.removeChild(child.getName()); // setter child.parent til null hvis det allerede har en forelder
+            child.parent.removeChild(child.getName()); 
         }
         child.parent = this;
         children.put(child.getName(), child);
