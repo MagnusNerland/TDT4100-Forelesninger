@@ -11,6 +11,8 @@ Se [`src/main/java/of`](src/main/java/of)
 |:---:|:----|:----:|
 | 2 | Intro | [of0](src/main/java/of/of0)|
 | 3 | Klasser, objekter, tilstand og oppførsel | [of1](src/main/java/of/of1)|
-| 3 | Innkapsling, tilstand og validering | [of2](src/main/java/of/of2)|
+| 4 | Innkapsling, tilstand og validering | [of2](src/main/java/of/of2)|
+| 5 | Klasser og testing | [of2](src/main/java/of/of3)|
+| 6 | Objektstrukturer (assosiasjoner) | [of2](src/main/java/of/of4)|
 
 
