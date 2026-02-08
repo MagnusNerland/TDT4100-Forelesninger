@@ -28,8 +28,10 @@ public class TreeNode<T> {
      * @param name the node name (must not be {@code null})
      */
     public TreeNode(String name) {
-        //todo
-    
+        if (name == null) {
+            throw new IllegalArgumentException("Name cannot be null");
+        }
+        this.name = name;
     }
 
     public void setValue(T value) {
@@ -52,8 +54,22 @@ public class TreeNode<T> {
      * @throws IllegalArgumentException if a child with the same name already exists
      */
     public void addChild(TreeNode<T> child) {
-        //todo
-    
+        if (children.containsKey(child.getName())) {
+            throw new IllegalArgumentException("Child with the same name already exists");
+        }
+        TreeNode<T> ancestor = this;
+        while (ancestor != null) {
+            if (ancestor == child) {
+                throw new IllegalArgumentException("Cannot add ancestor as child");
+            }
+            ancestor = ancestor.getParent();
+        }
+
+        if (child.getParent() != null) {
+            child.getParent().removeChild(child.getName());
+        }
+        child.parent = this;
+        children.put(child.getName(), child);
     }
 
     /**
@@ -63,8 +79,7 @@ public class TreeNode<T> {
      * @return the child node or {@code null}
      */
     public TreeNode<T> getChild(String childName) {
-        //todo:
-        return null; // dummy for compilation
+        return children.get(childName);
     }
 
     /**
@@ -85,8 +100,11 @@ public class TreeNode<T> {
      * @return The TreeNode<T> child that was removed
      */
     public TreeNode<T> removeChild(String childName) {
-        //todo:
-        return null;
+        TreeNode<T> removed = children.remove(childName);
+        if (removed != null) {
+            removed.parent = null;
+        }
+        return removed;
     }
 
     public boolean isRoot() {
