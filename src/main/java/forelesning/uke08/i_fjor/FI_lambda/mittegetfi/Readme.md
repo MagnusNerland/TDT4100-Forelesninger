@@ -1,0 +1,2 @@
+# Hva er poenget med dette eksempelet
+Dette er laget for å illustrere at vi ikke er bundet til de funksjonelle grensesnittene som er ferdig definerte, som Predicate og de der. Så lenge vi oppfyller kravet om at interfacet har bare én abstrakt metode (og bare det) så kan vi benytte oss av lambdafunksjonalitet og alt det der.

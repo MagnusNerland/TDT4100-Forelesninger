@@ -1,0 +1,3 @@
+## Hvorfor er dette her, da...
+Det er fordi dette er oppsummeringen av alt vi har jobbet med så langt innenfor uke 7 og 8, sånn omtrent.
+- Iterator (dog kort!)
