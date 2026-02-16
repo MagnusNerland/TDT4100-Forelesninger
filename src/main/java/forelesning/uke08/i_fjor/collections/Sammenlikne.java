@@ -15,9 +15,10 @@ public class Sammenlikne {
     
     public static void main(String[] args) {
         // Bytt ut og se at metodemuligheter varierer.
-        ArrayList<String> liste = new ArrayList<>(); 
-        // List<String> liste = new ArrayList<>(); 
+        
         // Collection<String> liste = new ArrayList<>(); 
+        // List<String> liste = new ArrayList<>(); 
+        ArrayList<String> liste = new ArrayList<>(1000); // Hva er 1000?
         
         /**
          * Hva skjer? På venstre side av = definerer vi egenskapene E for
@@ -31,9 +32,9 @@ public class Sammenlikne {
         liste.add("a");
         liste.add("b");
         liste.add("c");
-        System.out.println("Size of collection: " + liste.size());
 
-        System.out.println("Does collection contain 'a'? " + liste.contains("a"));
+        System.out.println("Elementer i samlingen: " + liste.size());
+        System.out.println("Inneholder samlingen 'a'? " + liste.contains("a"));
         for (String string : liste) {
             System.out.println(string);
         }
@@ -42,11 +43,11 @@ public class Sammenlikne {
         for (int i = 0; i < liste.size(); i++) {
             System.out.println("Element på indeks " + i + ": " + liste.get(i));
         }
-        System.out.println("Index of element 'd': " + liste.indexOf("d"));
+        System.out.println("Indeks til elementet 'd': " + liste.indexOf("d"));
 
-        // En metode som bare finnes i ArrayList (ikke så farlig hva den gjør)
-        liste.ensureCapacity(10);
-        
+        // En metode som bare finnes i ArrayList
+        liste.trimToSize();
+        System.out.println(liste);
 
     }
 }
