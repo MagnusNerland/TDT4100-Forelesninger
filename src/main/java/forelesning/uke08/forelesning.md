@@ -1,9 +1,9 @@
 # Hva jeg skal gå igjennom i forelesningen
 - Interface
 - Funksjonelle interface
-    - Comparator/comparable
+    - Comparator/Comparable
     - Predicate
-    - <flere andre slike>
+    - `<flere andre slike>`
     - Iterator/Iterable - vanskelige å slå hull på, men dere kommer til å forstå hvorfor de er der. Hvis jeg gjør jobben min, altså.
 - FI laget som egne klasser
 - FI laget som anonyme, indre klasser
@@ -11,15 +11,14 @@
 - lambda-uttrykk
 
 ## Interface 
-Et interface er en kontrakt, som kan sees fra to sider når man sier noe slikt som `Predicate<String> foo = new NameFilter();`
+Et interface er en kontrakt, som kan sees fra to sider når man sier noe slikt som 
+- `Predicate<String> foo = new NameFilter();`
 - For `NameFilter` det er en kontrakt på hva den må utføre 
+    - må ha lik *metodesignatur*, *returtype*, *unntak*
+    - kan variere i *implementasjon*, *returverdi*, *side-effekter*
 - For `foo` er det en kontrakt på hva objektet kan gjøre, selv om `NameFilter` kan gjøre mer. Denne er viktig! La oss se superraskt på [Sammenlikne.java](./i_fjor/collections/Sammenlikne.java)
 
-Interface har gradvis tatt over for bruken av arv på grunn av enkelheten som ligger i modularitetstankegangen
-- En klasse kan bare arve én annen klasse
-- En kan klasse kan implementere mange ulike interface.
-
-Interface kan lages etter følgende regler:
+Interface har gradvis tatt over for bruken av arv og lages etter følgende regler:
 * Et interface kan **kun** ha statiske felter (disse vil automatisk bli implementert som `public static final`)
 * Alle metodene i et interface som du skal kreve at blir implementert defineres som **abstrakte** (ikke noe innhold)
 * Du kan ha ekstra ikke-statiske metoder som kalles *default-metoder*, men disse har kun tilgang på verdier som vil kunne hentes fra de abstrakte metodene eller andre default-metoder. Som eksempel, hvis et interface har den abstrakte metoden `String getName();` kan man også ha default-metoden `default getNameLength(){return getName().length()}`. Default-metoder vil være synlige, og klare til bruk, av andre klasser gjennom klassen som implementerer dem.
@@ -32,8 +31,8 @@ Interface kan lages etter følgende regler:
 Mål: La språket gjøre den kjedelige jobben. 
 
 FI kom i Java 8 (mener jeg), og har én enkel regel:
-- Den kan bare ha én abstrakt metode. Av en viktig grunn
-- Så kan den ha alt av statiske felt, default-metoder og slikt. (Men dette har vi ikke pleid å bry oss om)
+- *Én og kun én abstrakt metode*
+- Så kan den ha alt av statiske felt, default-metoder og slikt. 
 
 Det viktigste med FI er at språket har blitt laget med *hull* der man kan plugge inn de ferdig definerte FI-ene. Collection-rammeverket har eksempelvis
 - ...en ferdig sorteringsalgoritme `sort(...)` som bare trenger å få plugget inn en `Comparator`
