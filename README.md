@@ -14,5 +14,7 @@ Se [`src/main/java/of`](src/main/java/of)
 | 4 | Innkapsling, tilstand og validering | [of2](src/main/java/of/of2)|
 | 5 | Klasser og testing | [of3](src/main/java/of/of3)|
 | 6 | Objektstrukturer (assosiasjoner) | [of4](src/main/java/of/of4)|
+| 7 | Interface, comparable, iterable | [of5_1](src/main/java/of/of5_1)|
+| 8 | Interface, funksjonelle grensesnitt | [of5_2](src/main/java/of/of5_2)|
 
 
