@@ -1,0 +1,3 @@
+# Hvorfor er disse eksemplene her?
+- [Liste.java](Liste.java): Denne forklarer hvordan vi i Java kan bruke slikt som `for (Integer integer : liste)`, ved at listen implementerer *Iterable*.
+- [Fjerne.java](Fjerne.java): Husker du hvor ekkelt det var å skulle fjerne et element inni en liste ved å bruke en for-løkke i Python? Det er deet også i Java. Det finnes selvfølgelig enklere metoder (som `strenger.removeIf(s -> s.length() > 7);` nå som vi kan *lambda*) men dersom en ønsker å løkke seg gjennom en liste og potensielt fjerne noe er `iterator.remove()` den eneste trygge måten. 

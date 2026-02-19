@@ -1,0 +1,2 @@
+# Hva skjer her
+I dette eksempelet har vi laget en iterator [MergingIterator](MergingIterator.java) som tar inn to andre iteratorer i konstruktøren. Når den så selv blir brukt med sin iterator, da veksler på å hente inn fra hver iterator den har så lenge det finnes noen flere elementer der.
