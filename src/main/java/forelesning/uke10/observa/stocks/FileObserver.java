@@ -6,24 +6,26 @@ import java.io.PrintWriter;
 import java.text.DecimalFormat;
 
 /**
- * Klassen abonnerer på endringer i en StockObservable. Jeg kunne ha latt den ta inn en
- * IObservable i konstruktøren, men da måtte jeg enten castet den til en SO, ELLER utvidet
- * interfacet IObservable med get-metoden, for å kunne hente ut verdiene. Det er jo en mulighet,
- * men her ville jeg holde interfacet smått.
+ * Klassen abonnerer på endringer i en IObservable. StockObservable er jo en sånn en.
  * 
  * Det som skjer når den får inn beskjed om endringer er å sjekke om endringene gjelder "Equinoor".
  * Hvis så, åpner den filen 'stocks.txt' som ligger i rota til prosjektet (scroll helt ned i explorer
  * i VS Code). Deretter skriver den ut én ny linje med aksjens nye verdi. DecimalFormat bruker jeg
  * for å vise en måte å formattere desimaltall.
  * 
+ * Jeg kunne sikkert ha åpnet filen én gang, og så bare skrevet til den, men jeg liker egentlig ikke
+ * tanken på å skulle ha noe stående åpent. Prosessen med å skrive er uansett kort, og for et system
+ * som dette er det ingen grunn til å perfeksjonere. Det er noe som kalles *premature optimization*.
+ * Mye bedre å lage noe som virker, og så heller effektivisere hvis en ser at noe er en flaskehals!
+ * 
  */
 public class FileObserver implements IObserver {
 
-    StockObservable observable;
+    IObservable observable;
     DecimalFormat df = new DecimalFormat("##.#");
 
 
-    public FileObserver(StockObservable observable) {
+    public FileObserver(IObservable observable) {
         this.observable = observable;
         observable.addListener(this);
     }

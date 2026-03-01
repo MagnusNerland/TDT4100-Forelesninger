@@ -1,8 +1,8 @@
 package forelesning.uke10.observa.stocks;
 
 /**
- * Fryktelig enkel lytter (les FileObserver for en større forklaring)
- * Eneste ting som skjer ved update er at ting skrives ut til fil.
+ * Fryktelig enkel lytter (les FileObserver for en større greie)
+ * Eneste ting som skjer ved update her er at ting skrives ut til terminalvinduet.
  */
 public class PrintObserver implements IObserver {
 
