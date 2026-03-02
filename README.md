@@ -16,5 +16,6 @@ Se [`src/main/java/of`](src/main/java/of)
 | 6 | Objektstrukturer (assosiasjoner) | [of4](src/main/java/of/of4)|
 | 7 | Interface, comparable, iterable | [of5_1](src/main/java/of/of5_1)|
 | 8 | Interface, funksjonelle grensesnitt | [of5_2](src/main/java/of/of5_2)|
+| 8 | Observatør-observert og delegering | [of6](src/main/java/of/of6)|
 
 
