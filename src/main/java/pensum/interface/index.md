@@ -1,10 +1,9 @@
 [Forside](../../index.md) / [Pensum](../index.md)
 
-# Grensesnitt (Interface)
+# Interface
 
 **Innhold:**
 
-* [Grensesnitt](#grensesnitt)
 * [Grensesnitt-oppførsel](#grensesnitt-oppførsel)
 * [Eksplisitt grensesnitt](#eksplisitt-grensesnitt)
 * [Koding av grensesnitt i Java](#koding-av-grensesnitt-i-java)
@@ -17,9 +16,7 @@
 * [Collection-rammeverket](collection.md) - Set, List, Queue, Deque og Map
 * [Funksjonelle grensesnitt](funksjonelle.md) - Lambda-uttrykk og streams
 
-**OBS:** Grensesnitt/interface i objektorientert programmering handler ikke om grafiske brukergrensesnitt.
-
-## Grensesnitt
+**OBS:** Interface i objektorientert programmering handler ikke om grafiske brukergrensesnitt.
 
 De fleste objekter har en tilstand, og når en skal forklare oppførselen til objektet, dvs. hva operasjonene til objektet gjør, så er det naturlig å referere til hvordan disse leser og endrer tilstanden. Ta som eksempel et teller-objekt med metodene `void count()` og `int getCounter()`. Hvis oppførselen skal forklares er det naturlig å si at `count()` øker telleren og at `getCounter()` returnerer tellerverdien, altså en beskrivelse basert på objektets interne tilstand. Bildet vi gir av objektet er en kombinasjon av tilstand (attributter) og oppførsel (operasjoner), som vist til venstre i figuren under. Dette lekker på en måte informasjon om hvordan oppførselen er realisert, og bryter prinsippet om innkapsling, hvor kun operasjonene skal være offentlig kjent. En innkapslet versjon av telleren er vist i midten, og her får en frem at det kun er operasjonene som er ment å være kjent. Men for at innkapslingen skal være effektiv som skjuling av informasjon om intern tilstand og implementasjonsdetaljer, ønsker en egentlig kun å fokusere på objektets grensesnitt mot utenomverdenen, som er de operasjonene og attributtene med offentlig synlighet (se figur til høyre og fotnote om notasjonen).
 
@@ -54,26 +51,24 @@ Merk at det i dette tilfellet er viktig at de to klassene ikke bare har de nødv
 
 ## Koding av grensesnitt i Java
 
-Et **interface** er en referansetype i Java som består av en samling av **abstrakte metoder**. Klasser kan **implementere** interface, og derav arve de abstrakte metodene til interfacet.
+Et **interface** er en referansetype i Java som består av en samling av **abstrakte metoder**. Klasser kan **implementere** interface, og derav arve de abstraktemetodene til interfacet.
 
-En abstrakt metode er en metode uten kropp, som vil si at den ikke er implementert ennå. Merk hvordan metoden nedenfor slutter med semikolon:
+En abstrakt metodeer en metode uten kropp, som vil si at den ikke er implementert ennå. Merk hvordan metoden nedenfor slutter med semikolon:
 
 ```java
 public void metodeFellesForAlleUndertyper();
 ```
 
-Dette er nyttig fordi det lar oss definere **en struktur/et sett med regler** for klassene som implementerer interfacet. Alle klassene som implementerer interfacet må også implementere interfacets metoder.
+Dette er nyttig fordi det lar oss definere **en struktur/et sett med regler** for klassene som implementerer interfacet. Alle klassene som implementererinterfacet må også implementere interfacets metoder.
 
 ### Interface vs klasse
 
 Et **interface** har en del fellestrekk med en klasse, men det er også en del svært viktige forskjeller:
 
-* Et interface kan **kun** ha statiske felter (disse vil automatisk bli implementert som `public static final`)
-* Alle metodene i et interface som du skal kreve at blir implementert defineres som **abstrakte** (ikke noe innhold)
-* Du kan ha ekstra ikke-statiske metoder som kalles *default-metoder*, men disse har kun tilgang på verdier som vil kunne hentes fra de abstrakte metodene eller andre default-metoder. Som eksempel, hvis et interface har den abstrakte metoden `String getName();` kan man også ha default-metoden `default getNameLength(){return getName().length()}`. Default-metoder vil være synlige, og klare til bruk, av andre klasser gjennom klassen som implementerer dem.
-* Alle metoder definert i et interface er automatisk `public`. 
-* Du kan derimot også definere egne `private`-metoder. Disse vil da ble tilgjengelig kun for interfacet selv, da helst som hjelpemetoder for default-metodene.
-* Vi har **ingen konstruktør** i interface.
+* Et interface kan **ikke** ha felter (med unntak av *statiske* felter)
+* Alle metodene i et interface er **abstrakte** (ingen innhold)
+* Alle metoder definert i et interface er automatisk `public`. Vi har **ingen konstruktør** i interface
+* Alle felter (variabler) som defineres i et interface er automatisk`public static final`
 
 Et interface deklareres med nøkkelordet `interface`. En klasse som implementerer et interface markeres med `implements <SomeInterface>`. La oss vise `Counter`-interfacet.
 

@@ -1,7 +1,6 @@
 [Forside](../../index.md) / [Pensum](../index.md) / [Grensesnitt](index.md)
 
 # Iterator og Iterable
-
 For-løkker (og andre måter å gå igjennom elementer i en mengde) kan være et herk å lage, spesielt hvis man må bruke plassering:
 ```
 for (int i = 0; i < personer.length; i++) { // Dette kan skape problemer
@@ -17,6 +16,7 @@ for (Person p: personer) {  // Alle fire steg på en snerten måte, uten mulighe
 }
 ```
 Hvordan kan man gjøre det så enkelt i Python da? Jo, fordi Python også har Iterator og Iterable. ITGK handlet om å lære å kjøre en bil. I dette faget roter dere inni motoren, og vil se hvordan dere kan gjøre tilpasninger av deres egen kode for å gjøre nytte av eksisterende løsninger som dette. Det er riktignok ikke fryktelig vanlig å lage klasser med egne iteratorer (i motsetning til Comparator/Comparable og andre funksjonelle interface), men det er uansett et konsept som det er viktig å forstå.
+
 
 **Innhold:**
 
