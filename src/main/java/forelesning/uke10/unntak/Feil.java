@@ -2,9 +2,13 @@ package forelesning.uke10.unntak;
 
 import java.io.IOException;
 
-
 /**
- * Poenget med denne klassen er å vise hvordan man må håndtere unntak.
+ * Vi har to typer feil i Java - checked og unchecked. Ja, det er teit.
+ * - Checked - IOException, FileNotFoundException og fler MÅ 
+ *   håndteres lokalt i metoden eller spesifikt beskrives at den utløser unntaket.
+ * - Unchecked - de fleste andre, de har man mer slækk med.
+ * 
+ * Poenget med denne klassen er å vise hvordan man må håndtere unntak av disse typene-.
  * kallMetode utløser en IOException. Derfor får den en rød strek.
  * Vi må enten løse dette lokalt i den statiske klassen, så den ikke
  * utløser det, eller håndtere at unntaket utløses.
@@ -19,7 +23,18 @@ import java.io.IOException;
 class Kall {
 
     public static String kallMetode() {
-        throw new IOException("Lala"); // IllegalArgumentException
+
+        // Først unhecked - se hvordan å ukommentere enten throw eller de to andre
+        // ikke lager noen røde streker. Så unntaket kan oppstå, men det er opp til
+        // deg å håndtere det.
+
+        // throw new ArithmeticException("Du kan ikke dele noe på null!");
+        // int a = 4/0;
+        // return String.valueOf(a);
+
+        // Så checked. 
+        throw new IOException("Det ble noe feil med noe.");
+
     }
 }
 
