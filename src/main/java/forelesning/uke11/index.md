@@ -18,6 +18,7 @@
 ## Video
 
 - Se video [Kort forklart - Arv](https://ntnu.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=724a57ca-38b2-4c82-959c-acfb01090df9)
+- Se video [Egendefinerte unntaksklasser](https://ntnu.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=d19a2176-93db-46e3-8a9d-b40800b19480)
 
 ## Pensum/lesestoff 
 
