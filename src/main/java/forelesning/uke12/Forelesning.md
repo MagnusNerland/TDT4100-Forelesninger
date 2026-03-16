@@ -4,6 +4,33 @@
 - Testing med JUnit
 - Optional
 
+## Testing med JUnit
+
+Dette kommer jeg ikke til å beskrive langt her. Dere har møtt det før, og i øvingene. Ta en kikk på [lysarkene](./TDT4100%20-%20uke13%20-%20regler%20for%20oppførsel%20og%20testing.pdf) om det. 
+
+### Hvor ligger testene
+
+I Junit definerer vi testklasser i `.java`-filer. Slik vi har satt det opp for våre prosjekter (forelesning, ovinger),
+skal alle <KlasseTest>.java-filene ligge i mapper som ligger i en struktur under `src/test/java/`, med undermapper som følger akkurat den sammen som prosjektklassene `src/main/java/`. Dette er en standard konvensjon i Java-prosjekter som bruker **Maven** som byggesystem. Mappe-strukturen hjelper med å organisere kildekoden på en måte som er lett å forstå og navigere i, spesielt i større prosjekter. Hvis du gjør dette riktig så vil testene dine dukke opp i VS Code, trykk på symbolet som likner på en Erlenmeyerkolbe.
+
+Du vil finne tester for to ulike kodesnutter:
+- Lysark side 20 har [denne](../../../../test/java/forelesning/uke12/counter/CounterTest.java) testklassen.
+- Modellen som brukes i JavaFX (se under) har tre testklasser [her](../../../../test/java/forelesning/uke12/javafx/javafx_car/).
+
+### JUnit5-testers struktur
+
+Her er det lurt å hente opp [testene](../../../../test/java/forelesning/uke12/javafx/javafx_car/model/) til [modellen](./javafx/car/model/) som vi bruker i JavaFX-eksempelet.
+
+- Man kan beskrive en grunntilstand som alle tester i klassen vil ha, med `@BeforeEach`.
+- Man bør teste én og bare én ting per test (men gjerne flere varianter av samme konsept).
+- Tester skal ha navn som klart forteller hva som testes.
+- Tester må ofte bygges opp til en tilstand før det man egentlig ønsker å teste.
+- Tester fungerer ved å kalle én eller annen `assert`
+  - En assert kaller metoden som ønskes testet, og sammenlikner resultatet med det den får i retur.
+- Man kan også teste at man får det unntaket man ønsker.
+
+På eksamen kan det hende at dere møter noen tester som bruker et eget testrammeverk som heter Mockito. Det ble kort nevnt i uke 7. Når man `mocker` noe så betyr det at man *later som* om et objekt har en viss oppførsel. Hvorfor? Sett at A.java skal ha en viss oppførsel, og B.java kaller disse metodene. Hvordan kan du teste at B.java gjør det den skal *uten å* ha en fungerende A.java? Ved å fake den! For et par år siden la jeg ut en prøveeksamen som brukte Mockito, hvis du er interessert i å se hvordan det ser ut kan du ta en kikk [her](https://gitlab.stud.idi.ntnu.no/tdt4100/eksamener/v2024-testeksamen/-/blob/main/src/test/java/com/diablo/manufacturing/examples/part2/PCRUserTest.java?ref_type=heads).
+
 ## JavaFX med designmønsteret MVC
 
 - Her kommer jeg til å vise en del lysark, faktisk, fordi de faktisk er veldig forklarende!
