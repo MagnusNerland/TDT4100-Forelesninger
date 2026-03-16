@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="forelesning.uke12.javafx.pizza.controller.MyPizzaController">
+   <top>
+      <Pane prefHeight="71.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+         <children>
+            <TextField fx:id="customerPickUpName" layoutX="397.0" layoutY="24.0" prefHeight="25.0" prefWidth="108.0" />
+            <Button fx:id="pizzaPickedUp" layoutX="519.0" layoutY="23.0" mnemonicParsing="false" onAction="#onPizzaPickedUp" text="Button" />
+            <TextField fx:id="customerName" layoutX="50.0" layoutY="23.0" prefHeight="25.0" prefWidth="122.0" />
+            <Button fx:id="pizzaOrdered" layoutX="176.0" layoutY="21.0" mnemonicParsing="false" onAction="#onPizzaOrdered" text="Button" />
+         </children>
+      </Pane>
+   </top>
+   <left>
+      <Pane prefHeight="199.0" prefWidth="301.0" BorderPane.alignment="CENTER">
+         <children>
+            <ListView fx:id="availableToppingsView" layoutX="5.0" layoutY="19.0" prefHeight="157.0" prefWidth="278.0" />
+         </children>
+      </Pane>
+   </left>
+   <right>
+      <Pane prefHeight="199.0" prefWidth="111.0" BorderPane.alignment="CENTER" />
+   </right>
+   <center>
+      <Label fx:id="pizzaOrders" text="Label" BorderPane.alignment="CENTER" />
+   </center>
+   <bottom>
+      <SplitPane BorderPane.alignment="CENTER">
+         <items>
+            <TextArea fx:id="debugTextArea" prefHeight="130.0" prefWidth="600.0" />
+         </items>
+      </SplitPane>
+   </bottom>
+</BorderPane>
