@@ -79,13 +79,14 @@ public class Car {
 
 
     public void setDriver(Person driver) { // Vi legger til en Person utenfra (delegering med )
-        if (driver.getAge() > 17) {
-            this.driver = driver;
-            System.out.println(driver+" kjører nå bilen.");
-        }
-        else {
-            System.out.println(driver + "Er ikke gammel nok til å kjøre. Buhu.");
-        }
+        passengers.add(driver);
+        // if (driver.getAge() > 17) {
+        //     this.driver = driver;
+        //     System.out.println(driver+" kjører nå bilen.");
+        // }
+        // else {
+        //     System.out.println(driver + "Er ikke gammel nok til å kjøre. Buhu.");
+        // }
     }
 
     /**

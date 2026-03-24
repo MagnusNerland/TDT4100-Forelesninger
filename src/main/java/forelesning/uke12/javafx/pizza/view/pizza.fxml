@@ -12,7 +12,7 @@
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" 
    prefWidth="600.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" 
-   fx:controller="uke12.javafx.pizza.controller.MyPizzaController">
+   fx:controller="forelesning.uke12.javafx.pizza.controller.MyPizzaController">
    <children>
       <HBox alignment="CENTER" prefHeight="34.0" prefWidth="600.0" style="-fx-background-color: #DDDDDD;" VBox.vgrow="NEVER">
          <children>

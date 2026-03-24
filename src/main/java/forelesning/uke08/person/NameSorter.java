@@ -1,4 +1,4 @@
-package forelesning.uke08.i_fjor.FI_lambda.person;
+package forelesning.uke08.person;
 
 import java.util.Comparator;
 

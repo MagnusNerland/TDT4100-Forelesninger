@@ -1,10 +1,10 @@
 package forelesning.uke12.javafx.pizza;
 
-import java.util.logging.FileHandler;
-import java.util.logging.Handler;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.logging.SimpleFormatter;
+// import java.util.logging.FileHandler;
+// import java.util.logging.Handler;
+// import java.util.logging.Level;
+// import java.util.logging.Logger;
+// import java.util.logging.SimpleFormatter;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

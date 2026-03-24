@@ -3,6 +3,8 @@ package forelesning.uke06.linkedlist;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import forelesning.uke06.linkedlist.SimpleLinkedList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SimpleLinkedListTest {

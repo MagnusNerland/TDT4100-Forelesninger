@@ -13,4 +13,11 @@ public class Player extends Living {
     public String getDesc() {
         return name;
     }
+
+    public static void main(String[] args) {
+        Living l = new Monster("Jens");
+        System.out.println(l);
+
+
+    }
 }

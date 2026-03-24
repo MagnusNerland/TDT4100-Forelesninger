@@ -1,0 +1,43 @@
+# Min gjennomgang
+
+- testing
+  - vise kolben
+  - kjøre car
+  - se feilen
+  - se hvordan testene egentlig ikke tester korrekt
+  - si at det vi ønsker å teste er tilstanden til objektet
+  - enhetstesting
+  - junit
+    - @beforeeach
+    - navn
+    - sette opp tilstand
+    - unntak
+- javafx
+  - si at du har laget en bil
+    - du styrer denne via et MMI - menneske-maskin interface
+    - men så utvikler du selvkjørende egenskaper
+    - begge disse bruker den samme bilen
+    - motoren aner ikke om det er et menneske eller maskin som kjører
+  - slik ønsker du også gjerne å separere
+    - delen som *gjør arbeidet* fra
+    - systemet som *velger hva som skal gjøres*
+  - vis terminalløsningen, raskt.
+    - car kjenner ikke til denne.
+    - terminalcar har ikke en enorm intern tilstand - den kjenner til en bil. Men det ligger noe logikk der, for å kunne skrive ut ting korrekt.
+  - forklar MVC, tegn opp
+  - vis CarApp
+    - forklar enkelt, men vis fxml.
+      - vis struktur
+    - åpne denne i scenebuilder
+      - vis hva som skjer når man velger en knapp
+      - vis controller
+      - vis hvor denne er i fxml
+
+- En kontroller må gjerne ha en viss tilstand selv, men ikke for mye.
+- Vise Application - men også forklare at det ikke er fagets viktigste del at man forstår i sin helhet hvordan Application, Scene og slikt fungerer.
+- Du skal sitte igjen med at Appen er den tråden du begynner å dra i for at alt kjører i gang:
+  - Appen leser inn en fxml-fil
+  - fxml-filen inneholder en oppskrift på guiet, samt en referanse til kontrolleren
+  - kontrolleren har en referanse til modellen, samt en kobling mellom modellen og grensesnittet i guiet.
+  - Kontrolleren har også en egen tilstand, men helst liten.
+  

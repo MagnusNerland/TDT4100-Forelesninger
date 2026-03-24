@@ -1,7 +1,7 @@
 package forelesning.uke12.javafx.kaffe;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
+// import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
 public class KafeController {

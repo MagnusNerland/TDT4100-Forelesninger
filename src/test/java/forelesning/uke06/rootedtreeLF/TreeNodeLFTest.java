@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+import forelesning.uke06.rootedtreeLF.TreeNode;
+
 class TreeNodeLFTest {
 
     @Test

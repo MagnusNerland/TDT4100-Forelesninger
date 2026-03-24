@@ -5,7 +5,7 @@
 <?import javafx.scene.text.Text?>
 
 <HBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
-fx:controller="forelesning.uke12.javafx.kaffe.KafeController">
+fx:controller="forelesninger.uke12.javafx.kaffe.KafeController">
       <Button onAction="#handleServer" text="Server" />
       <Button onAction="#handleNew" text="Ny kunde" />
       <Text fx:id="output" text="Info"/> 

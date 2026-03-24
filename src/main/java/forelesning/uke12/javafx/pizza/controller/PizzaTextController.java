@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import forelesning.uke12.javafx.pizza.model.PizzaStore;
 import forelesning.uke12.javafx.pizza.model.*;
 import forelesning.uke12.javafx.pizza.model.toppingdecorators.Cheese;
 import forelesning.uke12.javafx.pizza.model.toppingdecorators.Ham;

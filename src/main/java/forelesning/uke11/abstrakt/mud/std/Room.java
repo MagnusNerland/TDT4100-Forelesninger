@@ -8,7 +8,7 @@ public class Room extends Objekt {
     String desc;
 
     Collection<Living> livings = new ArrayList<>();
-
+    
     public Room(String desc) {
         this.desc = desc;
     }

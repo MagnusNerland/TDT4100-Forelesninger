@@ -159,5 +159,6 @@ public class Person {
 			System.out.println("Optional inneholdt noe: "+muligensEnPerson.get());
 		else
 			System.out.println("Optional var tom! meep meep.");
+
 	}
 }
